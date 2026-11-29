@@ -13,9 +13,18 @@ An easy solution for difficult problems.
 [![@arclockproject/common](https://img.shields.io/npm/v/@arclockproject/common?label=%40arclockproject%2Fcommon)](https://www.npmjs.com/package/@arclockproject/common)
 [![@arclockproject/mmd-player](https://img.shields.io/npm/v/@arclockproject/mmd-player?label=%40arclockproject%2Fmmd-player)](https://www.npmjs.com/package/@arclockproject/mmd-player)
 
-**[Documentation](https://arclockproject.org)** · **[Contributing](./CONTRIBUTING.md)** · **[Issues](https://github.com/ArcLockProject/mono/issues)**
+**[Demos](https://arclockproject.org/demo)** · **[Documentation](https://arclockproject.org)** · **[Contributing](./CONTRIBUTING.md)** · **[Issues](https://github.com/ArcLockProject/mono/issues)**
 
 </div>
+
+## Highlights
+
+- **[MMDPlayer](https://arclockproject.org/docs/mmd-player/component)**: a whole MMD viewer in one React component.
+- **[Player](https://arclockproject.org/docs/common/components/Player)**: video with separate audio, styled subtitles, a mini player and 360 degree and VR videos.
+- **[Search](https://arclockproject.org/docs/common/library/Search)**: turns search text like `cat -dog likes>=10` into a safe SQL query.
+- **[Reader](https://arclockproject.org/docs/common/components/Reader)**, **[GalleryBrowser](https://arclockproject.org/docs/common/components/GalleryBrowser)**, **[Window](https://arclockproject.org/docs/common/components/Window)** and [more](https://arclockproject.org/docs/common).
+
+See them together in the **[demos](https://arclockproject.org/demo)**.
 
 ## Packages
 
@@ -35,10 +44,45 @@ npm install @arclockproject/mmd-player
 
 ## Usage
 
-```tsx
-import Time from "@arclockproject/common/library/Time";
+A video with a separate audio file and subtitles:
 
-Time.parseTimeDuration(3605); // "1:00:05"
+```tsx
+import { AudioHolder, PlayerContextProvider, VideoPlayer } from "@arclockproject/common/components/Player";
+
+<PlayerContextProvider>
+  <VideoPlayer
+    videoData={{
+      id: "intro",
+      title: "Intro",
+      files: { video: "/intro.mp4", audio: "/intro.m4a", subtitles: "/intro.vtt", thumbnail: "/intro.webp" },
+      meta: null,
+    }}
+    isPlaylist={false}
+    chapters={[]}
+    heatmap={[]}
+  />
+  <AudioHolder />
+</PlayerContextProvider>;
+```
+
+`AudioHolder` plays the audio. Keep it and `PlayerContextProvider` mounted, e.g. around your routes, and the audio keeps playing when `VideoPlayer` is removed on a page change. When `VideoPlayer` comes back, the video catches up.
+
+Search text from a user, turned into SQL:
+
+```tsx
+import Search from "@arclockproject/common/library/Search";
+
+const posts = Search.select({
+  from: "posts",
+  columns: ["id", "title", "body", "author", "likes"],
+  search: ["title", "body"],
+  sort: { likes: "likes", random: Search.random },
+  tieBreak: ["id"],
+});
+
+const query = posts.build({ text: 'cat -"black cat" author:^Jim likes>=10', sort: "likes" });
+const rows = await db.query(query.text, query.params);
+query.result(rows); // { rows, page, next, prev }
 ```
 
 See the [documentation](https://arclockproject.org) for live examples of every component and library.

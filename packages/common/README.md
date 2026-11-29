@@ -11,6 +11,15 @@ Reusable React components and small library utilities.
 
 </div>
 
+## Highlights
+
+- **[Player](https://arclockproject.org/docs/common/components/Player)**: video with separate audio kept in sync, styled subtitles, subtitle tracks from MKV and MP4, a mini player, and 180, 360 degree and VR videos.
+- **[Search](https://arclockproject.org/docs/common/library/Search)**: turns search text like `cat -dog likes>=10` into a safe SQL query, with paging.
+- **[Reader](https://arclockproject.org/docs/common/components/Reader)**: a book reader with single page, double page and scroll views.
+- **[GalleryBrowser](https://arclockproject.org/docs/common/components/GalleryBrowser)**: an image and video gallery with zoom and bookmarks.
+
+See them together in the [Media library](https://arclockproject.org/demo/media) and [Desktop](https://arclockproject.org/demo/desktop) demos.
+
 ## Installation
 
 ```sh
@@ -38,18 +47,58 @@ Some components need a little more:
 Import each library or component from its own path:
 
 ```tsx
-import Time from "@arclockproject/common/library/Time";
-import Random from "@arclockproject/common/library/Random";
-import Window from "@arclockproject/common/components/Window";
+import { AudioHolder, PlayerContextProvider, VideoPlayer } from "@arclockproject/common/components/Player";
+import Search from "@arclockproject/common/library/Search";
+import { Map2D, Node2D } from "@arclockproject/common/library/AStar";
+```
 
-Time.parseTimeDuration(3605); // "1:00:05"
-Random.rangeInt(0, 6) + 1; // dice roll
+A video with a separate audio file and subtitles:
+
+```tsx
+<PlayerContextProvider>
+  <VideoPlayer
+    videoData={{
+      id: "intro",
+      title: "Intro",
+      files: { video: "/intro.mp4", audio: "/intro.m4a", subtitles: "/intro.vtt", thumbnail: "/intro.webp" },
+      meta: null,
+    }}
+    isPlaylist={false}
+    chapters={[]}
+    heatmap={[]}
+  />
+  <AudioHolder />
+</PlayerContextProvider>;
+```
+
+Search text from a user, turned into SQL for your own database driver:
+
+```tsx
+const posts = Search.select({
+  from: "posts",
+  columns: ["id", "title", "body", "author", "likes"],
+  search: ["title", "body"],
+  sort: { likes: "likes", random: Search.random },
+  tieBreak: ["id"],
+});
+
+const query = posts.build({ text: 'cat -"black cat" author:^Jim likes>=10', sort: "likes" });
+const rows = await db.query(query.text, query.params);
+query.result(rows); // { rows, page, next, prev }
+```
+
+A path around walls on a 20 x 12 grid:
+
+```tsx
+const map = new Map2D(Map2D.generateNodeMatrix((pos) => new Node2D(pos, 1), 20, 12));
+map.getNodeAreaFlat({ x: 6, y: 2 }, { x: 7, y: 10 }).forEach((node) => (node.traversable = false));
+map.calculatePath(map.getNode({ x: 2, y: 5 }), map.getNode({ x: 17, y: 6 })); // Node2D[] from end to start, or null
 ```
 
 CommonJS works too, with the default export under `.default`:
 
 ```js
-const Time = require("@arclockproject/common/library/Time").default;
+const Search = require("@arclockproject/common/library/Search").default;
 ```
 
 ## What's included
