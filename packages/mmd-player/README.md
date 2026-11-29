@@ -11,6 +11,16 @@ A full MMD (MikuMikuDance) loader and player for React, built on [Babylon.js](ht
 
 </div>
 
+## Features
+
+- **A whole MMD viewer in one component:** characters, camera, stage and music in 3D, on desktop and mobile.
+- **A start screen** where users pick a preset or build a scene from your files.
+- **Several characters at once,** each with its own motions.
+- **Bullet or Havok physics.**
+- **Presets users can save.**
+
+Try the [live example](https://arclockproject.org/docs/mmd-player/component) or the [Desktop demo](https://arclockproject.org/demo/desktop).
+
 ## Installation
 
 ```sh

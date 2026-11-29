@@ -23,6 +23,17 @@
   margin-bottom: 0.5rem;
 }
 
+.heroText {
+  max-width: 640px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.demos {
+  padding: 2.5rem 0 1rem;
+}
+
 .buttons {
   display: flex;
   align-items: center;
@@ -37,7 +48,7 @@
 }
 
 .packages {
-  padding: 2rem 0 0;
+  padding: 0 0 3rem;
 }
 
 .card {
@@ -70,4 +81,14 @@
 [data-theme="light"] .card {
   border: 1px solid var(--ifm-color-emphasis-300);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.outlineButton {
+  --ifm-button-border-color: #fff;
+  color: #fff;
+}
+
+.outlineButton:hover {
+  color: var(--ifm-color-primary-darkest);
+  background: #fff;
 }

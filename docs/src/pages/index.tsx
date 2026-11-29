@@ -1,6 +1,7 @@
 import Link from "@docusaurus/Link";
 import useBaseUrl from "@docusaurus/useBaseUrl";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
+import DemoCards from "@site/src/components/DemoCards";
 import HomepageFeatures from "@site/src/components/HomepageFeatures";
 import CodeBlock from "@theme/CodeBlock";
 import Heading from "@theme/Heading";
@@ -40,9 +41,23 @@ function HomepageHeader() {
           {siteConfig.title}
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
+        <p className={styles.heroText}>
+          React components for video, media galleries, book readers and MMD.
+          <br />
+          TypeScript libraries for SQL search, pathfinding and audio.
+        </p>
         <div className={styles.buttons}>
           <Link
             className="button button--secondary button--lg"
+            to="/demo/desktop"
+          >
+            Open the Desktop demo
+          </Link>
+          <Link
+            className={clsx(
+              "button button--outline button--lg",
+              styles.outlineButton,
+            )}
             to="/docs/intro"
           >
             Get started
@@ -114,8 +129,21 @@ export default function Home(): ReactNode {
     >
       <HomepageHeader />
       <main>
-        <Packages />
+        <section className={styles.demos}>
+          <div className="container">
+            <Heading as="h2" className="text--center margin-bottom--lg">
+              See it in action
+            </Heading>
+            <DemoCards compact />
+            <p className="text--center">
+              <Link to="/demo">
+                All demos, with the parts they use and their source
+              </Link>
+            </p>
+          </div>
+        </section>
         <HomepageFeatures />
+        <Packages />
       </main>
     </Layout>
   );
