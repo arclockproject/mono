@@ -4,15 +4,41 @@
 }
 
 .card {
+  position: relative;
   height: 100%;
   padding: 1.5rem;
   text-align: center;
   background: var(--ifm-color-emphasis-100);
+  color: inherit;
+  transition: transform var(--ifm-transition-fast);
+}
+
+.card:hover {
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.linkHint {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  opacity: 0.5;
+  transition:
+    opacity var(--ifm-transition-fast),
+    transform var(--ifm-transition-fast);
+}
+
+.card:hover .linkHint {
+  opacity: 1;
+  color: var(--ifm-color-primary);
+  transform: translate(2px, -2px);
 }
 
 .icon {
   font-size: 2.5rem;
   line-height: 1;
+  color: var(--ifm-color-primary);
   margin-bottom: 1rem;
 }
 

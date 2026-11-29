@@ -29,16 +29,20 @@ Each guide page lists anything else it needs.
 Import each library or component from its own path, so you only bundle what you use:
 
 ```tsx
-// Example Imports
-import Time from "@arclockproject/common/library/Time"; // View all in Library section 
-import Image from "@arclockproject/common/components/Image"; // View all in Components section 
+import { AudioHolder, PlayerContextProvider, VideoPlayer } from "@arclockproject/common/components/Player";
+import Search from "@arclockproject/common/library/Search";
 ```
+
+Start with the [Player](./components/Player/index.mdx): a video player that keeps separate video
+and audio files in sync, draws styled subtitles and plays 180, 360 degree and 3D videos. See it
+next to Reader and GalleryBrowser in the [Media library demo](/demo/media). Every component and
+library is listed under [Contents](#contents).
 
 Both ES modules (`import`) and CommonJS (`require`) are supported, so the libraries also work in a
 Node.js server compiled to CommonJS. With CommonJS, the default export is under `.default`:
 
 ```js
-const Time = require("@arclockproject/common/library/Time").default;
+const Search = require("@arclockproject/common/library/Search").default;
 ```
 
 Importing the package root, `@arclockproject/common`, gives nothing useful. Always import a

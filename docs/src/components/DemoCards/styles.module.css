@@ -1,0 +1,55 @@
+.card {
+  height: 100%;
+}
+
+[data-theme="light"] .card {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.compactCard {
+  position: relative;
+  color: inherit;
+  transition: transform var(--ifm-transition-fast);
+}
+
+.compactCard:hover {
+  color: inherit;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.linkHint {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  box-sizing: content-box;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  transition:
+    background var(--ifm-transition-fast),
+    transform var(--ifm-transition-fast);
+}
+
+.compactCard:hover .linkHint {
+  background: var(--ifm-color-primary);
+  transform: translate(2px, -2px);
+}
+
+.tag {
+  transition: background var(--ifm-transition-fast);
+}
+
+.tag:hover {
+  text-decoration: none;
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: #fff;
+}
+
+[data-theme="dark"] .tag:hover {
+  background: #613583;
+  border-color: #613583;
+}
