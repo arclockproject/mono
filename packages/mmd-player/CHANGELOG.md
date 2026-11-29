@@ -1,3 +1,13 @@
+## 1.1.1 (2026-11-29)
+
+### 📖 Documentation
+
+- Added a changelog link to the README. ([#28](https://github.com/arclockproject/mono/pull/28)) @arturwagneruk
+
+### ♻️ Refactoring
+
+- Fixed biome lint warnings. ([#27](https://github.com/arclockproject/mono/pull/27)) @arturwagneruk
+
 ## 1.1.0 (2026-11-27)
 
 ### ✨ Features
