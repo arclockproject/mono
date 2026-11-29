@@ -1,3 +1,17 @@
+## 2.2.2 (2026-11-29)
+
+### 🐛 Bug Fixes
+
+- Fixed Player starting a new video at the previous video's position, and uncaught play() errors when the video changes. ([#25](https://github.com/arclockproject/mono/pull/25)) @arturwagneruk
+
+### 📖 Documentation
+
+- Added a changelog link to the README. ([#28](https://github.com/arclockproject/mono/pull/28)) @arturwagneruk
+
+### ♻️ Refactoring
+
+- Fixed biome lint errors. ([#27](https://github.com/arclockproject/mono/pull/27)) @arturwagneruk
+
 ## 2.2.1 (2026-11-27)
 
 ### 🐛 Bug Fixes
